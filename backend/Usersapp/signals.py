@@ -7,7 +7,9 @@ from django.dispatch import receiver
 
 
 @receiver(post_save, sender=User)
-def createProfile(sender, instance, created, **kwargs):
+def createProfile(sender, instance, created, raw=False,**kwargs):
+    if raw:
+        return # "sunt în loaddata → nu crea profil, vine din backup"
     if created:
         user = instance
         profile = Profile.objects.create(user=user, email=user.email)
